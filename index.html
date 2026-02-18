@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rivas Stakeholder Netwerk</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">R</div>
+          <div>
+            <div class="logo-title">Rivas</div>
+            <div class="logo-sub">Stakeholder Netwerk</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <input type="text" id="search" placeholder="Zoek overleg, persoon, onderwerp…" />
+        <span class="search-icon">⌕</span>
+      </div>
+
+      <!-- View toggle -->
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="network">Netwerk</button>
+        <button class="view-btn" data-view="table">Overzicht</button>
+        <button class="view-btn" data-view="persons">Personen</button>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-section">
+        <div class="filter-label">Type</div>
+        <div class="filter-chips" id="filter-type">
+          <button class="chip active" data-filter="type" data-value="all">Alles</button>
+          <button class="chip" data-filter="type" data-value="Extern">Extern</button>
+          <button class="chip" data-filter="type" data-value="Intern">Intern</button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Onderwerp</div>
+        <div class="filter-chips" id="filter-topic"></div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Persoon</div>
+        <div class="filter-chips" id="filter-person"></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-box">
+        <div class="stat">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="stat-lbl">Overleggen</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="stat-ext">0</div>
+          <div class="stat-lbl">Extern</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="stat-int">0</div>
+          <div class="stat-lbl">Intern</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="stat-hours">0</div>
+          <div class="stat-lbl">Uur/maand</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main id="main">
+      <!-- Network view -->
+      <div id="view-network" class="view active">
+        <div id="network-container">
+          <svg id="network-svg"></svg>
+          <div id="network-tooltip" class="tooltip hidden"></div>
+          <div class="network-legend">
+            <div class="legend-item"><span class="legend-dot extern"></span>Extern</div>
+            <div class="legend-item"><span class="legend-dot intern"></span>Intern</div>
+            <div class="legend-item"><span class="legend-dot person"></span>Persoon</div>
+          </div>
+          <div class="network-controls">
+            <button id="btn-zoom-in">+</button>
+            <button id="btn-zoom-reset">⌂</button>
+            <button id="btn-zoom-out">−</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table view -->
+      <div id="view-table" class="view">
+        <div class="table-header">
+          <h2>Overleggen overzicht</h2>
+          <span id="table-count"></span>
+        </div>
+        <div class="table-wrap">
+          <table id="overleg-table">
+            <thead>
+              <tr>
+                <th data-sort="name">Overleg <span class="sort-icon">↕</span></th>
+                <th data-sort="type">Type <span class="sort-icon">↕</span></th>
+                <th data-sort="topic">Onderwerp <span class="sort-icon">↕</span></th>
+                <th data-sort="freq">Frequentie <span class="sort-icon">↕</span></th>
+                <th data-sort="hours">Uur/mnd <span class="sort-icon">↕</span></th>
+                <th>Aanwezig</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Persons view -->
+      <div id="view-persons" class="view">
+        <div class="table-header">
+          <h2>Personen overzicht</h2>
+        </div>
+        <div id="persons-grid"></div>
+      </div>
+    </main>
+
+    <!-- Detail panel -->
+    <div id="detail-panel" class="panel hidden">
+      <button id="panel-close">✕</button>
+      <div id="panel-content"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
