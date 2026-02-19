@@ -1250,10 +1250,34 @@ const OVERLEGGEN = [
   }
 ];
 
+// ── HOOFDCATEGORIE ─────────────────────────────────────────
+const HOOFDCAT_CONFIG = {
+  'Intern':                      { icon: '🏢', color: '#1a6bb5', colorLight: '#e8f0fe' },
+  'Verantwoording verzekeraars': { icon: '📊', color: '#2e9e6b', colorLight: '#e6f6ef' },
+  'Transformatieplannen':        { icon: '🔄', color: '#7c3aed', colorLight: '#f0ebff' },
+  'Regionale gremia':            { icon: '🌍', color: '#d97706', colorLight: '#fef3e2' },
+};
+
+function getHoofdcat(o) {
+  if (o.type === 'Intern') return 'Intern';
+  if (o.partijGroep === 'Zorgverzekeraars' || o.onderwerp === 'Zorgverzekeraar') return 'Verantwoording verzekeraars';
+  if (
+    o.partijGroep === 'Regionale transformatie/IZA-platformen' ||
+    o.onderwerp.toLowerCase().includes('iza') ||
+    o.naam.toLowerCase().includes('iza') ||
+    o.naam.toLowerCase().includes('transformatie') ||
+    o.onderwerp.toLowerCase().includes('transformatie')
+  ) return 'Transformatieplannen';
+  return 'Regionale gremia';
+}
+
 // Derived data
 const TOPICS = [...new Set(OVERLEGGEN.map(o => o.onderwerp))].sort();
 const CATEGORIES = [...new Set(OVERLEGGEN.map(o => o.categorie))].sort();
 const PARTY_GROUPS = [...new Set(OVERLEGGEN.map(o => o.partijGroep))].sort();
+
+// Assign hoofdcat to every overleg
+OVERLEGGEN.forEach(o => { o.hoofdcat = getHoofdcat(o); });
 
 // Build person → overleg map
 const PERSON_MAP = {};

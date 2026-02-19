@@ -28,11 +28,26 @@
         <span class="search-icon">⌕</span>
       </div>
 
-      <!-- View toggle -->
+      <!-- View toggle row 1 -->
       <div class="view-toggle">
-        <button class="view-btn active" data-view="network">Netwerk</button>
-        <button class="view-btn" data-view="table">Overzicht</button>
-        <button class="view-btn" data-view="persons">Personen</button>
+        <button class="view-btn active" data-view="network" title="Netwerkvisualisatie">🔗 Netwerk</button>
+        <button class="view-btn" data-view="table" title="Overzichtstabel">📋 Overzicht</button>
+        <button class="view-btn" data-view="persons" title="Personenoverzicht">👥 Personen</button>
+      </div>
+      <!-- View toggle row 2 -->
+      <div class="view-toggle">
+        <button class="view-btn" data-view="stats" title="Statistieken en grafieken">📊 Statistieken</button>
+        <button class="view-btn" data-view="insights" title="Inzichten en knelpunten">💡 Inzichten</button>
+        <button class="view-btn" data-view="simulator" title="Besparingssimulator">🔧 Simulator</button>
+      </div>
+
+      <!-- Period toggle -->
+      <div class="period-section">
+        <div class="filter-label">Periode</div>
+        <div class="period-toggle">
+          <button class="period-btn active" data-period="month">Per maand</button>
+          <button class="period-btn" data-period="year">Per jaar</button>
+        </div>
       </div>
 
       <!-- Filters -->
@@ -43,6 +58,20 @@
           <button class="chip" data-filter="type" data-value="Extern">Extern</button>
           <button class="chip" data-filter="type" data-value="Intern">Intern</button>
         </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Hoofdcategorie</div>
+        <div class="filter-chips" id="filter-hcat">
+          <button class="chip active" data-filter="hcat" data-value="all">Alles</button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Categorie</div>
+        <select id="filter-cat" class="cat-select">
+          <option value="all">Alle categorieën</option>
+        </select>
       </div>
 
       <div class="filter-section">
@@ -71,7 +100,7 @@
         </div>
         <div class="stat">
           <div class="stat-num" id="stat-hours">0</div>
-          <div class="stat-lbl">Uur/maand</div>
+          <div class="stat-lbl" id="stat-hours-lbl">Uur/maand</div>
         </div>
       </div>
     </aside>
@@ -83,15 +112,17 @@
         <div id="network-container">
           <svg id="network-svg"></svg>
           <div id="network-tooltip" class="tooltip hidden"></div>
-          <div class="network-legend">
-            <div class="legend-item"><span class="legend-dot extern"></span>Extern</div>
-            <div class="legend-item"><span class="legend-dot intern"></span>Intern</div>
-            <div class="legend-item"><span class="legend-dot person"></span>Persoon</div>
+          <div class="network-legend" id="network-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#1a6bb5"></span>🏢 Intern</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#2e9e6b"></span>📊 Verantwoording</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#7c3aed"></span>🔄 Transformatie</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#d97706"></span>🌍 Regionale gremia</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#0891b2"></span>👤 Persoon</div>
           </div>
           <div class="network-controls">
-            <button id="btn-zoom-in">+</button>
-            <button id="btn-zoom-reset">⌂</button>
-            <button id="btn-zoom-out">−</button>
+            <button id="btn-zoom-in" title="Inzoomen">+</button>
+            <button id="btn-zoom-reset" title="Reset weergave">⌂</button>
+            <button id="btn-zoom-out" title="Uitzoomen">−</button>
           </div>
         </div>
       </div>
@@ -107,10 +138,10 @@
             <thead>
               <tr>
                 <th data-sort="name">Overleg <span class="sort-icon">↕</span></th>
-                <th data-sort="type">Type <span class="sort-icon">↕</span></th>
+                <th data-sort="hcat">Categorie <span class="sort-icon">↕</span></th>
                 <th data-sort="topic">Onderwerp <span class="sort-icon">↕</span></th>
                 <th data-sort="freq">Frequentie <span class="sort-icon">↕</span></th>
-                <th data-sort="hours">Uur/mnd <span class="sort-icon">↕</span></th>
+                <th data-sort="hours">Uren <span class="sort-icon">↕</span></th>
                 <th>Aanwezig</th>
               </tr>
             </thead>
@@ -125,6 +156,31 @@
           <h2>Personen overzicht</h2>
         </div>
         <div id="persons-grid"></div>
+      </div>
+
+      <!-- Stats view -->
+      <div id="view-stats" class="view">
+        <div class="table-header">
+          <h2>Statistieken</h2>
+          <span id="stats-period-label" class="period-badge"></span>
+        </div>
+        <div id="stats-content" class="stats-view-content"></div>
+      </div>
+
+      <!-- Insights view -->
+      <div id="view-insights" class="view">
+        <div class="table-header">
+          <h2>Inzichten &amp; aanbevelingen</h2>
+        </div>
+        <div id="insights-content" class="insights-content"></div>
+      </div>
+
+      <!-- Simulator view -->
+      <div id="view-simulator" class="view">
+        <div class="table-header">
+          <h2>Besparingssimulator</h2>
+        </div>
+        <div id="simulator-content" class="simulator-content"></div>
       </div>
     </main>
 
